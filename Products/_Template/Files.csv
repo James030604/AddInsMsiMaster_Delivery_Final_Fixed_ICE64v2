@@ -1,0 +1,2 @@
+SourceBucket,SourcePath,DestSubdir,Recurse,PreserveTree,Notes
+Common Files,Add-In Mgr.xlam,,false,false,Example common file

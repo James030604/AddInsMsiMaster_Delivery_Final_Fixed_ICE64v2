@@ -1,0 +1,16 @@
+{
+  "ProductId": "Productivity_Suite_Licensed",
+  "Manufacturer": "Add-Ins.Com LLC",
+  "ProductBaseName": "Productivity Suite",
+  "InstallType": "Licensed",
+  "ProductVersion": "14.0.0",
+  "UpgradeCode": "{a4f3c7e4-4dd8-44d4-880f-dc6f486ad02f}",
+  "ProductCode": "*",
+  "StartupAddinFile": "Add-In Mgr.xlam",
+  "StartupAddinSource": "Shared\\Common Files\\Add-In Mgr.xlam",
+  "ManualInstallUrl": "https://www.add-ins.com/manual-installation-steps.htm",
+  "HelpUrl": "https://www.add-ins.com",
+  "ProductRegKey": "Software\\AddInsCom\\Productivity Suite (Licensed version)",
+  "SupportContact": "Add-Ins.Com LLC",
+  "Comments": "Support: https://www.add-ins.com"
+}

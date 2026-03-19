@@ -1,0 +1,16 @@
+{
+  "ProductId": "BoxAndWhiskerPlotCreator_Licensed",
+  "Manufacturer": "Add-Ins.Com LLC",
+  "ProductBaseName": "BoxAndWhiskerPlotCreator",
+  "InstallType": "Licensed",
+  "ProductVersion": "5.0.0",
+  "UpgradeCode": "{e703d7d9-47d5-4a36-a4bf-a23daebf8f8e}",
+  "ProductCode": "*",
+  "StartupAddinFile": "Add-In Mgr.xlam",
+  "StartupAddinSource": "Shared\\Common Files\\Add-In Mgr.xlam",
+  "ManualInstallUrl": "https://www.add-ins.com/manual-installation-steps.htm",
+  "HelpUrl": "https://www.add-ins.com",
+  "ProductRegKey": "Software\\AddInsCom\\BoxAndWhiskerPlotCreator (Licensed version)",
+  "SupportContact": "Add-Ins.Com LLC",
+  "Comments": "Support: https://www.add-ins.com"
+}

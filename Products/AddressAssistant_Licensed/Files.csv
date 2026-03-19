@@ -1,0 +1,4 @@
+SourceBucket,SourcePath,DestSubdir,Recurse,PreserveTree,Notes
+Common Files,Add-In Mgr.xlam,,false,false,Shared startup add-in manager
+Excel Licensed Files,Address_Assistant_main.cde,,false,false,Licensed payload
+Exercise Files,Address Assistant help and exercise file.xls,,false,false,Exercise workbook

@@ -1,0 +1,5 @@
+SourceBucket,SourcePath,DestSubdir,Recurse,PreserveTree,Notes
+Common Files,Add-In Mgr.xlam,,false,false,Example common file
+Excel Licensed Files,Box and Whisker Plot Creator main.cde,,false,false,Licensed payload
+Exercise Files,Box and Whisker Plot Creator help and exercise file.xls,,false,false,Exercise workbook
+

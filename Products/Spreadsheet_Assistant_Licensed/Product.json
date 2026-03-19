@@ -1,0 +1,16 @@
+{
+  "ProductId": "Spreadsheet_Assistant_Licensed",
+  "Manufacturer": "Add-Ins.Com LLC",
+  "ProductBaseName": "Spreadsheet Assistant",
+  "InstallType": "Licensed",
+  "ProductVersion": "14.0.0",
+  "UpgradeCode": "{bbe97a1b-44aa-4245-8711-45364ffb5b02}",
+  "ProductCode": "*",
+  "StartupAddinFile": "Add-In Mgr.xlam",
+  "StartupAddinSource": "Shared\\Common Files\\Add-In Mgr.xlam",
+  "ManualInstallUrl": "https://www.add-ins.com/manual-installation-steps.htm",
+  "HelpUrl": "https://www.add-ins.com",
+  "ProductRegKey": "Software\\AddInsCom\\Spreadsheet Assistant (Licensed version)",
+  "SupportContact": "Add-Ins.Com LLC",
+  "Comments": "Support: https://www.add-ins.com"
+}

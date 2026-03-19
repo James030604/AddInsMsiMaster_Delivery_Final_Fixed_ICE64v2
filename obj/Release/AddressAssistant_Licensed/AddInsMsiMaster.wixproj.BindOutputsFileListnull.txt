@@ -1,0 +1,2 @@
+C:\Users\bobfl\OneDrive\Documents\WIX Installs\bin\Release\AddressAssistant_Licensed.msi
+C:\Users\bobfl\OneDrive\Documents\WIX Installs\bin\Release\AddressAssistant_Licensed.wixpdb

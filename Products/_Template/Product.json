@@ -1,0 +1,16 @@
+{
+  "ProductId": "NewProduct_Licensed",
+  "Manufacturer": "Add-Ins.Com LLC",
+  "ProductBaseName": "New Product",
+  "InstallType": "Licensed",
+  "ProductVersion": "1.0.0",
+  "UpgradeCode": "{PUT-NEW-GUID-HERE}",
+  "ProductCode": "*",
+  "StartupAddinFile": "Add-In Mgr.xlam",
+  "StartupAddinSource": "Shared\\Common Files\\Add-In Mgr.xlam",
+  "ManualInstallUrl": "https://www.add-ins.com/manual-installation-steps.htm",
+  "HelpUrl": "https://www.add-ins.com",
+  "ProductRegKey": "Software\\AddInsCom\\New Product (Licensed version)",
+  "SupportContact": "Add-Ins.Com LLC",
+  "Comments": "Support: https://www.add-ins.com"
+}

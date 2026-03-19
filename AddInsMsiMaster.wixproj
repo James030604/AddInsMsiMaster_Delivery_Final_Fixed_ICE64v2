@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="Build\CurrentProduct.props" Condition="Exists('Build\CurrentProduct.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>3.10</ProductVersion>
+    <ProjectGuid>{D8EF0AA2-5471-4334-A03D-B45C5761B8E0}</ProjectGuid>
+    <SchemaVersion>2.0</SchemaVersion>
+    <SelectedProductId Condition=" '$(SelectedProductId)' == '' ">AddressAssistant_Licensed</SelectedProductId>
+    <OutputName>$(SelectedProductId)</OutputName>
+    <OutputType>Package</OutputType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\$(SelectedProductId)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\$(SelectedProductId)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Product.wxs" />
+    <Compile Include="Generated\ProductFiles.generated.wxs" />
+    <Compile Include="UI\InstallModeUI.wxs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Generated\ProductConfig.generated.wxi" />
+    <Content Include="Generated\LicenseConfig.generated.wxi" />
+    <Content Include="Build\CurrentProduct.props" />
+    <Content Include="Products\AddressAssistant_Licensed\Product.json" />
+    <Content Include="Products\AddressAssistant_Licensed\Files.csv" />
+    <Content Include="Products\_Template\Product.json" />
+    <Content Include="Products\_Template\Files.csv" />
+    <Content Include="Resources\ProductIcon.ico" />
+    <Content Include="Scripts\CheckExcelInstalled.vbs" />
+    <Content Include="Scripts\CheckExcelClosed.vbs" />
+    <Content Include="Scripts\ConfirmUninstallDelete.vbs" />
+    <Content Include="Scripts\NormalizeInstallFolder.vbs" />
+    <Content Include="Scripts\RegisterAddin.vbs" />
+    <Content Include="Scripts\UnregisterAddin.vbs" />
+    <Content Include="Scripts\PromptDeleteFolder.vbs" />
+    <Content Include="Shared\Agreements\LicenseAgreement.rtf" />
+    <Content Include="Shared\Agreements\FreewareAgreement.rtf" />
+    <Content Include="Shared\Agreements\CustomProgrammingAgreement.rtf" />
+  </ItemGroup>
+  <ItemGroup>
+    <WixExtension Include="WixUIExtension">
+      <HintPath>WixUIExtension</HintPath>
+      <Name>WixUIExtension</Name>
+    </WixExtension>
+    <WixExtension Include="WixUtilExtension">
+      <HintPath>WixUtilExtension</HintPath>
+      <Name>WixUtilExtension</Name>
+    </WixExtension>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\" />
+    <Folder Include="Generated\" />
+    <Folder Include="Resources" />
+    <Folder Include="Products\" />
+    <Folder Include="Products\AddressAssistant_Licensed\" />
+    <Folder Include="Products\_Template\" />
+    <Folder Include="Scripts\" />
+    <Folder Include="Shared\" />
+    <Folder Include="Shared\Agreements\" />
+    <Folder Include="UI\" />
+  </ItemGroup>
+  <Target Name="BeforeBuild">
+    <PropertyGroup>
+      <ProjectRootNoSlash>$([System.String]::Copy('$(ProjectDir)').TrimEnd('\'))</ProjectRootNoSlash>
+    </PropertyGroup>
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectRootNoSlash)\Tools\Generate-WixArtifacts.ps1&quot; -ProjectRoot &quot;$(ProjectRootNoSlash)&quot; -ProductId &quot;$(SelectedProductId)&quot;" />
+  </Target>
+  <Import Project="$(WixTargetsPath)" Condition=" '$(WixTargetsPath)' != '' " />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets" Condition=" '$(WixTargetsPath)' == '' AND Exists('$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets') " />
+</Project>

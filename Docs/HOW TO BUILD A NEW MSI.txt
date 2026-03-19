@@ -1,0 +1,19 @@
+HOW TO BUILD A NEW MSI
+
+QUICKEST METHOD
+1. Copy Products\_Template to Products\YourProductId
+2. Edit Product.json
+3. Edit Files.csv
+4. Put the required files into the correct Shared folders
+5. Open PowerShell or Command Prompt in the project folder
+6. Type: Build-Product.cmd YourProductId
+
+VISUAL STUDIO METHOD
+1. Run: Set-CurrentProduct.cmd YourProductId
+2. Open AddInsMsiMaster.wixproj
+3. Build normally in Visual Studio
+
+NOTES
+- Do not copy or rename AddInsMsiMaster.wixproj for each product
+- Use one master project only
+- Generate-WixArtifacts.cmd YourProductId is optional and only refreshes the generated WiX files without a full build

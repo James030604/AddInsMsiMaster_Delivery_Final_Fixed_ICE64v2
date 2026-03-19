@@ -1,0 +1,16 @@
+{
+  "ProductId": "AddressAssistant_Licensed",
+  "Manufacturer": "Add-Ins.Com LLC",
+  "ProductBaseName": "Address Assistant",
+  "InstallType": "Licensed",
+  "ProductVersion": "5.0.0",
+  "UpgradeCode": "{0AC3A860-FC7A-4350-AB80-9E75F5FD0DF2}",
+  "ProductCode": "*",
+  "StartupAddinFile": "Add-In Mgr.xlam",
+  "StartupAddinSource": "Shared\\Common Files\\Add-In Mgr.xlam",
+  "ManualInstallUrl": "https://www.add-ins.com/manual-installation-steps.htm",
+  "HelpUrl": "https://www.add-ins.com",
+  "ProductRegKey": "Software\\AddInsCom\\Address Assistant (Licensed version)",
+  "SupportContact": "Add-Ins.Com LLC",
+  "Comments": "Support: https://www.add-ins.com"
+}

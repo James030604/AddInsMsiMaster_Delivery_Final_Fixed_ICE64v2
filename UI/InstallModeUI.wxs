@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <!--
+    Custom UI fragment:
+    - Adds a dialog that lets the user choose automatic vs semi-automatic installation.
+    - Automatic = %AppData%\Roaming\Add-ins
+    - Semi-automatic = user browses to a base folder; the scripts append \Add-ins
+  -->
+  <Fragment>
+	  <UI Id="AddIns_CustomUI">
+		  <UIRef Id="WixUI_InstallDir" />
+
+		  <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+		  <Property Id="INSTALLMODE" Value="AUTO" />
+
+		  <DialogRef Id="InstallModeDlg" />
+
+		  <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="InstallModeDlg">LicenseAccepted = "1"</Publish>
+		  
+		  <Publish Dialog="InstallModeDlg" Control="Next" Event="SetProperty" Value="INSTALLFOLDER=[AppDataFolder]Add-ins">INSTALLMODE = "AUTO"</Publish>
+		  <Publish Dialog="InstallModeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg">INSTALLMODE = "AUTO"</Publish>
+
+		  <Publish Dialog="InstallModeDlg" Control="Next" Event="SetTargetPath" Value="INSTALLFOLDER">INSTALLMODE = "SEMI"</Publish>
+		  <Publish Dialog="InstallModeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg">INSTALLMODE = "SEMI"</Publish>
+
+		  <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="InstallModeDlg">1</Publish>
+		  <Publish Dialog="InstallDirDlg" Control="Next" Event="DoAction" Value="CA_NormalizeInstallFolder">1</Publish>
+
+		  <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallModeDlg">INSTALLMODE = "AUTO"</Publish>
+		  <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg">INSTALLMODE = "SEMI"</Publish>
+
+		  <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchManualSteps">WIXUI_EXITDIALOGOPTIONALCHECKBOX = "1"</Publish>
+
+		  <Publish Dialog="WelcomeDlg" Control="Next" Event="DoAction" Value="CA_CheckExcelInstalled">NOT Installed</Publish>
+		  <Publish Dialog="WelcomeDlg" Control="Next" Event="DoAction" Value="CA_CheckExcelClosed">NOT Installed</Publish>
+		  <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallModeDlg">NOT Installed</Publish>
+		  
+		  <Dialog Id="InstallModeDlg" Width="370" Height="270" Title="[ProductName] Setup">
+			  <Control Id="Title" Type="Text" X="15" Y="6" Width="340" Height="15" Transparent="yes" NoPrefix="yes" Text="Choose where the files will be installed" />
+			  <Control Id="Description" Type="Text" X="20" Y="30" Width="330" Height="25" Text="Select automatic mode or choose a destination folder. Installation is always into a folder named Add-ins." />
+			  <Control Id="ModeRadio" Type="RadioButtonGroup" X="20" Y="70" Width="320" Height="60" Property="INSTALLMODE">
+				  <RadioButtonGroup Property="INSTALLMODE">
+					  <RadioButton Value="AUTO" X="0" Y="0" Width="300" Height="18" Text="Automatic mode ([AppDataFolder]Add-ins)" />
+					  <RadioButton Value="SEMI" X="0" Y="22" Width="300" Height="18" Text="Semi-automatic mode (select destination folder)" />
+				  </RadioButtonGroup>
+			  </Control>
+			  <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="&lt; Back">
+				  <Publish Event="NewDialog" Value="LicenseAgreementDlg">1</Publish>
+			  </Control>
+			  <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="Next &gt;" />
+			  <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+				  <Publish Event="SpawnDialog" Value="CancelDlg">1</Publish>
+			  </Control>
+		  </Dialog>
+
+	  </UI>
+
+    <!-- ensure WixUI_Common is referenced so standard dialogs exist <UIRef Id="WixUI_Common" /> -->
+    
+  </Fragment>
+</Wix>

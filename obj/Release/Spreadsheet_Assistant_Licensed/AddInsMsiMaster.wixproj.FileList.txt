@@ -1,0 +1,3 @@
+obj\Release\Spreadsheet_Assistant_Licensed\Product.wixobj
+obj\Release\Spreadsheet_Assistant_Licensed\pth01B73F7D0C5F1274651DE70CC5FAD924\ProductFiles.generated.wixobj
+obj\Release\Spreadsheet_Assistant_Licensed\pth9013AFEBE0DE6E2500892529F63E0F00\InstallModeUI.wixobj

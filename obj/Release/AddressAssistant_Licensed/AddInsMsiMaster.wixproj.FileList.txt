@@ -1,0 +1,8 @@
+C:\Users\bobfl\OneDrive\Documents\WIX Installs\bin\Release\AddressAssistant_Licensed.msi
+C:\Users\bobfl\OneDrive\Documents\WIX Installs\bin\Release\AddressAssistant_Licensed.wixpdb
+obj\Release\AddressAssistant_Licensed\Product.wixobj
+obj\Release\AddressAssistant_Licensed\pth01B73F7D0C5F1274651DE70CC5FAD924\ProductFiles.generated.wixobj
+obj\Release\AddressAssistant_Licensed\pth9013AFEBE0DE6E2500892529F63E0F00\InstallModeUI.wixobj
+obj\Release\AddressAssistant_Licensed\AddInsMsiMaster.wixproj.BindContentsFileListnull.txt
+obj\Release\AddressAssistant_Licensed\AddInsMsiMaster.wixproj.BindOutputsFileListnull.txt
+obj\Release\AddressAssistant_Licensed\AddInsMsiMaster.wixproj.BindBuiltOutputsFileListnull.txt

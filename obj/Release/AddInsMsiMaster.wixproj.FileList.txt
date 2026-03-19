@@ -1,0 +1,8 @@
+obj\Release\Product.wixobj
+obj\Release\pth01B73F7D0C5F1274651DE70CC5FAD924\ProductFiles.generated.wixobj
+obj\Release\pth9013AFEBE0DE6E2500892529F63E0F00\InstallModeUI.wixobj
+obj\Release\AddInsMsiMaster.wixproj.BindContentsFileListnull.txt
+obj\Release\AddInsMsiMaster.wixproj.BindOutputsFileListnull.txt
+obj\Release\AddInsMsiMaster.wixproj.BindBuiltOutputsFileListnull.txt
+C:\Users\bobfl\OneDrive\Documents\WIX Installs\bin\Release\Spreadsheet_Assistant_Licensed.msi
+C:\Users\bobfl\OneDrive\Documents\WIX Installs\bin\Release\Spreadsheet_Assistant_Licensed.wixpdb
